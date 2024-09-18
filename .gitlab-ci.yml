@@ -23,7 +23,7 @@ build-front:
     - cd frontend
     - npm install
     #- npm run ng lint && npm run ng build -- --configuration production --build-optimizer
-    - npm run ng build -- --configuration production --build-optimizer
+    - npm run ng build -- --configuration production
   artifacts:
     paths:
       - frontend/dist/frontend/
