@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { GameComponent } from './components/game/game.component';
+import { MenuComponent } from './components/menu/menu.component';
 
 export const routes: Routes = [
     {
@@ -9,6 +10,11 @@ export const routes: Routes = [
     },
     {
         path: '', pathMatch: 'full',
-        redirectTo: 'game'
+        redirectTo: 'menu'
+    },
+    {
+        path: 'menu',
+        component: MenuComponent,
+        title: 'Menu'
     }
 ];
