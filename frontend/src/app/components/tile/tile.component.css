@@ -1,3 +1,5 @@
 img {
-    width: 80px;
+    object-fit: contain;
+    width: 98%;
+    height: 98%;
 }

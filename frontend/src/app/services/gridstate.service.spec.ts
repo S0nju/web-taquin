@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { GridTypesService } from './gridtypes.service';
+import { GridStateService } from './gridstate.service';
 
-describe('GridTypesService', () => {
-  let service: GridTypesService;
+describe('GridStateService', () => {
+  let service: GridStateService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(GridTypesService);
+    service = TestBed.inject(GridStateService);
   });
 
   it('should be created', () => {
