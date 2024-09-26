@@ -1,8 +1,12 @@
 <form class="player-name">
     <mat-form-field>
       <mat-label>Player name</mat-label>
-      <input matInput>
+      <input matInput [(ngModel)]="playerName" name="playerName">
     </mat-form-field>
 </form>
 
-<h4>{{selectGrid}}</h4>
+<div>
+  <h4>{{selectGrid}}</h4>
+  <span class="grid-name"
+    *ngFor="let gridName of gridNames" (click)="displayGrid(gridName)">{{gridName}}</span>
+</div>
