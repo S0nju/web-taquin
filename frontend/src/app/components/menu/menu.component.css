@@ -1,8 +1,5 @@
-.text-box {
-    width: 200px;
-    padding: 10px;
-    font-size: 1em;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;  
-}
+ .player-name {
+    min-width: 100px;
+    max-width: 250px;
+    width: 100%;
+ }
