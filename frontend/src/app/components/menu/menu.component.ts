@@ -18,9 +18,9 @@ export class MenuComponent {
   selectGrid: string = 'Click on one of the following grid name to play with :';
   gridNames: string[] = ['Grid1', 'Grid2'];
 
-  constructor(private router: Router, private menudataService: MenudataService) { }
+  constructor(private router: Router, private menudataService: MenudataService) {}
 
-  displayGrid(gridName: string) { // en attendant d'avoir la vraie méthode
+  displayGrid(gridName: string): void { // en attendant d'avoir la vraie méthode
     console.log('Selected grid: ', gridName);
     console.log('Player name: ', this.playerName);
     this.menudataService.setPlayerName(this.playerName);
