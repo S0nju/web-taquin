@@ -23,7 +23,7 @@ export class MenuComponent {
   displayGrid(gridName: string): void { // en attendant d'avoir la vraie méthode
     console.log('Selected grid: ', gridName);
     console.log('Player name: ', this.playerName);
-    this.menudataService.setPlayerName(this.playerName);
+    this.menudataService.playerName = this.playerName;
     this.router.navigate(['/game']);
   }
 }

@@ -5,15 +5,15 @@ import { Injectable } from '@angular/core';
 })
 
 export class MenudataService {
-  private playerName: string = '';
+  private _playerName: string = '';
 
   constructor() { }
 
-  setPlayerName(playerName: string) {
-    this.playerName = playerName;
+  public set playerName(name: string) {
+    this._playerName = name;
   }
 
-  getPlayerName(): string {
-    return this.playerName;
+  public get playerName(): string {
+    return this._playerName;
   }
 }

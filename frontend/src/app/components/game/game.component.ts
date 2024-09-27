@@ -14,13 +14,13 @@ export class GameComponent {
   coups: number = 0;
 
   constructor(private menudataService: MenudataService) {
-    this.playerName = this.menudataService.getPlayerName();
+    this.playerName = this.menudataService.playerName;
     if (this.playerName === '') {
       this.randomName();
     }
   }
 
-  randomName(): void {
+  public randomName(): void {
     const letters = 'abcdefghijklmnopqrstuvwxyz';
     const digits = '0123456789';
 
