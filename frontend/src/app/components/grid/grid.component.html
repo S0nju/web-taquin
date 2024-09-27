@@ -1,0 +1,8 @@
+<div class="grid-container" >
+    @for (x of [1, 2, 3, 4]; track $index) {
+        @for (y of [1, 2, 3, 4]; track $index) {
+            <app-tile [x]="x" [y]="y" [id]="(y-1)*4 + (x-1)"
+            [style.grid-column]="x" [style.grid-row]="y" class="grid-item"/>
+        }
+    }
+</div>

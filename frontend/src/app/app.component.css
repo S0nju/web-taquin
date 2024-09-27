@@ -1,14 +1,10 @@
 
-@font-face {
-    font-family: Bodo;
-    src: url("../../public/BodoAmat.ttf");
-}
-
 * {
-    font-family: Bodo;
+    font-family: 'New Computer Modern', 'Linux Libertine', 'Latin Modern', 'Century', serif;
 }
 
 main {
     height:100%;
+    margin: 2%;
     display: block;
 }
