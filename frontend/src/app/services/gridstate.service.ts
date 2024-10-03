@@ -1,29 +1,23 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { GridType } from '../models/gridtype';
+import { GridType, GridTypeFactory } from '../models/gridtype';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GridStateService {
-
-  public static gridTypes: GridType[] = [
-    new GridType("zelda", ["ganondorf.png", "link.jpeg", "navi.png", "skull kid.jpeg", "terry.webp", "zelda.png"]),
-    new GridType("dev", ["angular.webp", "gitlab.webp", "java.webp", "npm.webp", "spring.webp", "ts.webp"])
-  ];
   
-  private gridType = GridStateService.gridTypes[0];
+  private readonly gridType: GridType;
 
-  private imagesSubjects = Array.from({length: 16}, () => new BehaviorSubject<string>("none.webp"));
+  private readonly imagesSubjects = Array.from({length: 16}, () => new BehaviorSubject<string>("none.webp"));
 
-  public tileImageURLs$ = this.imagesSubjects.map(x => x.asObservable());
+  public readonly tileImageURLs$ = this.imagesSubjects.map(x => x.asObservable());
 
-  public getGridTypeByName(name: string): GridType {
-    var type = GridStateService.gridTypes.find(grid => grid.name == name);
-    if (type == undefined) {
-      throw new TypeError("Cannot find grid type " + name);
+  constructor() {
+    this.gridType = GridTypeFactory.GRID_TYPES[0];
+    for (let i = 0; i < 16; i++){
+      this.setTileImageNumber(i, i % 6);
     }
-    return type;
   }
 
   public setTileImageNumber(tileIndex: number, imageNumber: number) {
