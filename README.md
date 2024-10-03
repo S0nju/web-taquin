@@ -1,0 +1,92 @@
+# Projet Taquin
+
+## Diagramme de classe
+```mermaid
+classDiagram
+
+    namespace Components {
+        class MenuComponent
+
+        class GameComponent
+
+        class GridComponent
+
+        class TileComponent
+
+        class PatternComponent
+
+        class GameInfoComponent
+
+        class LeaderboardComponent
+
+        class EndGameComponent
+
+        class TreeHistoryComponent
+
+    }
+    note for TreeHistoryComponent "Dans interacto"
+    GameComponent "1" *-- "1" GridComponent
+    GridComponent "16" *-- "1" TileComponent
+    GameComponent "1" *-- "1" PatternComponent
+    GameComponent "1" *-- "1" GameInfoComponent
+    GameComponent "0..1" *-- "1" EndGameComponent
+    GameInfoComponent "0..1" *-- "1" LeaderboardComponent
+    GameComponent "1" *-- "1" TreeHistoryComponent
+
+    namespace Services {
+        class GridService {
+            -GridType gridType
+            +Observable~string~[] tileImageURLs
+        }
+
+        class GameService {
+            +Player player
+        }
+
+        class LeaderboardService {
+            +Leaderboard leaderboard
+        }
+
+        class MenuService {
+            +string playerName
+        }
+    }
+
+    MenuComponent "1" o-- MenuService
+    MenuService --o GameService
+    GridComponent "1" o-- GridService
+    TileComponent "1" o-- GridService
+    GameService "1" o-- GridService
+    PatternComponent "1" o-- GameService
+    EndGameComponent "1" o-- GameService
+    GameInfoComponent "1" o-- GameService
+    LeaderboardComponent "1" o-- LeaderboardService
+
+    namespace Models {
+        class GridType {
+            +string name
+            +string[] images
+        }
+
+        class Player {
+            +string name
+            +number score
+        }
+
+        class Leaderboard {
+            +Player[] bestPlayers
+        }
+
+    class GridTypeFactory {
+        GridType[] GRID_TYPES$
+        getByName(string) GridType$
+    }
+    }
+    GridService "1" o-- "0..1" GridType
+    GameService "1" *-- Player
+    LeaderboardService "1" *-- Leaderboard
+    Leaderboard "0..5" o-- Player
+
+    GridService ..> GridTypeFactory
+    GridTypeFactory "*" o-- GridType
+```
