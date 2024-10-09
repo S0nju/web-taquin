@@ -3,6 +3,9 @@
 ## Diagramme de classe
 ```mermaid
 classDiagram
+    note "Nous n'avons pas inclus toutes les
+    méthodes et fonctions pour ne pas
+    remplir le diagramme."
 
     namespace Components {
         class MenuComponent
@@ -40,7 +43,7 @@ classDiagram
         }
 
         class GameService {
-            +Player player
+            +Game game
         }
 
         class LeaderboardService {
@@ -77,13 +80,23 @@ classDiagram
             +Player[] bestPlayers
         }
 
-    class GridTypeFactory {
-        GridType[] GRID_TYPES$
-        getByName(string) GridType$
+        class Game {
+            +int[] tiles
+            +int patternLeft
+            +int patternRight
+            +Player player
+            +moveTile(int, int)
+        }
+
+        class GridTypeFactory {
+            GridType[] GRID_TYPES$
+            getByName(string) GridType$
+        }
     }
-    }
+    Game o-- Player
     GridService "1" o-- "0..1" GridType
-    GameService "1" *-- Player
+    GameService "1" o-- Player
+    GameService "1" *-- Game
     LeaderboardService "1" *-- Leaderboard
     Leaderboard "0..5" o-- Player
 
