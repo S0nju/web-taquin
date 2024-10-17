@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: Projet Taquin
+  version: 1.0.0
+tags:
+  - name: grid
+    description: Related to grids
+  - name: score
+    description: Related to scores
+paths:
+  /grids:
+    get:
+      tags:
+        - grid
+      summary: Get the available grid types
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Grid'
+  /score:
+    post:
+      tags :
+        - score
+      summary: Post a high score for a player
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Player'
+      responses:
+        '200':
+          description: successful operation
+        '400':
+          description: malformed body
+    get:
+      tags :
+        - score
+      summary: Get the highest scores
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Player'
+
+components:
+  schemas:
+    Player:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "caquita"
+        score:
+          type: integer
+          format: int64
+          example: 69
+    Tile:
+      type: integer
+      description: "A tile, represented by a number"
+    Image:
+      type: string
+      description: "An image, represented by its string URL"
+      example: "navi.png"
+    Grid:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "zelda"
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/Image'
+        initialPlacement:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tile'
