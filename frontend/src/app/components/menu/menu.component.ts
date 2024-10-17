@@ -15,7 +15,6 @@ import { MenudataService } from '../../services/menudata.service';
 })
 export class MenuComponent {
   playerName: string = '';
-  selectGrid: string = 'Click on one of the following grid name to play with :';
   gridNames: string[] = ['Grid1', 'Grid2'];
 
   constructor(private router: Router, private menudataService: MenudataService) {}
