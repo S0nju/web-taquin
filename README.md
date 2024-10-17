@@ -1,6 +1,6 @@
 # Projet Taquin
 
-## Diagramme de classe
+## Diagramme de classe du front
 ```mermaid
 classDiagram
     note "Nous n'avons pas inclus toutes les
@@ -102,4 +102,69 @@ classDiagram
 
     GridService ..> GridTypeFactory
     GridTypeFactory "*" o-- GridType
+```
+
+## Diagramme de classe du back
+```mermaid
+classDiagram
+
+    namespace Controllers {
+        class GridsController {
+            getGrids() GridDTO[]
+        }
+        class ScoreController {
+            postScore(PlayerDTO)
+            getHighScores() LeaderboardDTO
+        }
+    }
+
+    namespace Repositories {
+        class ScoreRepository {
+        }
+        class GridRepository {
+        }
+    }
+
+    namespace Services {
+        class ScoreService {
+            postScore(PlayerDTO)
+            getHighScores() LeaderboardDTO
+        }
+        class GridService {
+            getGrids() GridDTO[]
+        }
+    }
+
+    namespace DTOs {
+        class LeaderboardDTO{
+            PlayerDTO[] players
+        }
+
+        class PlayerDTO{
+            String name
+            int score
+        }
+        class GridDTO{
+            String name
+            String[] imageURLs
+            int[] initialPlacement
+        }
+    }
+
+    LeaderboardDTO "0..5" o-- PlayerDTO
+
+    GridRepository *-- GridDTO
+    ScoreRepository *-- PlayerDTO
+
+    GridsController o-- GridService
+    ScoreController o-- ScoreService
+
+    ScoreService o-- ScoreRepository
+    GridService o-- GridRepository
+
+    note "Les modèles et les DTO
+    contiennent exactement
+    les mêmes données, nous
+    avons donc fait le choix de
+    ne pas les séparer."
 ```

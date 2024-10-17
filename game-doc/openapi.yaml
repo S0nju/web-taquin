@@ -47,9 +47,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Player'
+                $ref: '#/components/schemas/Leaderboard'
 
 components:
   schemas:
@@ -63,6 +61,13 @@ components:
           type: integer
           format: int64
           example: 69
+    Leaderboard:
+      type: object
+      properties:
+        players:
+          type: array
+          items:
+            $ref: '#/components/schemas/Player'
     Tile:
       type: integer
       description: "A tile, represented by a number"
