@@ -13,17 +13,18 @@ Aucun
 Met un nouveau score pour un joueur.
 
 ### Paramètres
-Dans le corps en JSON, une instance PlayerDTO.
+Dans le corps en JSON, une instance ScoreDTO.
 
 ### Retour
 - 200 : Sans contenu, si la requête est correcte
 - 400 : Si la requête est incorrecte
 
-## GET `/score`
-Renvoie les 5 plus hauts scores.
+## GET `/score/{gridName}`
+Renvoie les 5 plus hauts scores pour la grille spécifiée.
 
 ### Paramètres
-Aucun
+Dans le chemin, le nom d'une grille.
 
 ### Retour
 - 200 : Instance de LeaderboardDTO en format JSON
+- 404 : Si la grille n'est pas trouvée

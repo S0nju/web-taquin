@@ -31,16 +31,24 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Player'
+              $ref: '#/components/schemas/Score'
       responses:
         '200':
           description: successful operation
         '400':
           description: malformed body
+  /score/{gridName}:
     get:
       tags :
         - score
       summary: Get the highest scores
+      parameters:
+        - in: path
+          name: gridName
+          schema:
+            type: string
+          required: true
+          description: Name of the grid to get the highest scores from
       responses:
         '200':
           description: successful operation
@@ -48,26 +56,31 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Leaderboard'
+        '404':
+          description: grid does not exist
 
 components:
   schemas:
-    Player:
+    Score:
       type: object
       properties:
-        name:
+        playerName:
           type: string
           example: "caquita"
         score:
           type: integer
           format: int64
           example: 69
+        grid:
+          type: string
+          example: "zelda"
     Leaderboard:
       type: object
       properties:
         players:
           type: array
           items:
-            $ref: '#/components/schemas/Player'
+            $ref: '#/components/schemas/Score'
     Tile:
       type: integer
       description: "A tile, represented by a number"

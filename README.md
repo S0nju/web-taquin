@@ -113,8 +113,8 @@ classDiagram
             getGrids() GridDTO[]
         }
         class ScoreController {
-            postScore(PlayerDTO)
-            getHighScores() LeaderboardDTO
+            postScore(ScoreDTO)
+            getHighScores(String) LeaderboardDTO
         }
     }
 
@@ -127,8 +127,8 @@ classDiagram
 
     namespace Services {
         class ScoreService {
-            postScore(PlayerDTO)
-            getHighScores() LeaderboardDTO
+            postScore(ScoreDTO)
+            getHighScores(String) LeaderboardDTO
         }
         class GridService {
             getGrids() GridDTO[]
@@ -137,12 +137,13 @@ classDiagram
 
     namespace DTOs {
         class LeaderboardDTO{
-            PlayerDTO[] players
+            ScoreDTO[] scores
         }
 
-        class PlayerDTO{
-            String name
+        class ScoreDTO{
+            String playerName
             int score
+            String grid
         }
         class GridDTO{
             String name
@@ -151,10 +152,10 @@ classDiagram
         }
     }
 
-    LeaderboardDTO "0..5" o-- PlayerDTO
+    LeaderboardDTO "0..5" o-- ScoreDTO
 
     GridRepository *-- GridDTO
-    ScoreRepository *-- PlayerDTO
+    ScoreRepository *-- ScoreDTO
 
     GridsController o-- GridService
     ScoreController o-- ScoreService
