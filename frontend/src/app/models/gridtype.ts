@@ -1,10 +1,12 @@
 export class GridType {
     name: string
     images: string[]
+    initialPlacement: number[]
 
-    constructor(name: string, images: string[]) {
+    constructor(name: string, images: string[], initialPlacement: number[]) {
         this.name = name;
         this.images = images;
+        this.initialPlacement = initialPlacement;
     }
 
     getImageURL(index: number) {
@@ -14,9 +16,10 @@ export class GridType {
 }
 
 export class GridTypeFactory {
+    private static readonly INITIAL_PLACEMENT = Array.from(Array(16).keys()).map(i => i % 6);
     public static readonly GRID_TYPES: GridType[] = [
-        new GridType("zelda", ["ganondorf.png", "link.jpeg", "navi.png", "skull kid.jpeg", "terry.webp", "zelda.png"]),
-        new GridType("dev", ["angular.webp", "gitlab.webp", "java.webp", "npm.webp", "spring.webp", "ts.webp"])
+        new GridType("zelda", ["ganondorf.png", "link.jpeg", "navi.png", "skull kid.jpeg", "terry.webp", "zelda.png"], this.INITIAL_PLACEMENT),
+        new GridType("dev", ["angular.webp", "gitlab.webp", "java.webp", "npm.webp", "spring.webp", "ts.webp"], this.INITIAL_PLACEMENT)
       ];
 
       public static getByName(name: string): GridType {

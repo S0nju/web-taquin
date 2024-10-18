@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, inject, Input, OnInit } from '@angular/core';
-import { GridStateService } from '../../services/gridstate.service';
+import { GameService } from '../../services/game.service';
 
 @Component({
   selector: 'app-tile',
@@ -15,13 +15,13 @@ export class TileComponent implements OnInit{
 
   image: string = "";
   
-  gridStateService = inject(GridStateService);
+  gameService = inject(GameService);
 
   changeDetector = inject(ChangeDetectorRef);
 
   ngOnInit(): void {
-    this.gridStateService.tileImageURLs$[this.id].subscribe(data => {
-      this.image = data;
+    this.gameService.game.tiles$[this.id].subscribe(imageNumber => {
+      this.image = this.gameService.game.gridType.getImageURL(imageNumber);
       this.changeDetector.markForCheck();
     });
   }
