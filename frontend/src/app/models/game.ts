@@ -1,6 +1,7 @@
 import { BehaviorSubject } from "rxjs";
 import { GridType } from "./gridtype";
 import { Pattern } from "./pattern";
+import { Player } from "./player";
 
 export class Game {
     /**
@@ -18,6 +19,7 @@ export class Game {
     private patternIndex = -1;
 
     public readonly gridType: GridType;
+    public player: Player;
 
     constructor (gridType: GridType) {
         this.gridType = gridType;
