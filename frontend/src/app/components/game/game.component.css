@@ -1,5 +1,6 @@
 .game-container {
     position: relative;
+    height: 100vh;
 }
 
 .game-info {
@@ -7,4 +8,18 @@
     top: 20px;
     right: 20px;
     text-align: right;
+}
+
+.game-grid {
+    position: relative;
+    z-index: 1;
+}
+
+.end-game {
+    position: absolute;
+    display: flex;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
 }

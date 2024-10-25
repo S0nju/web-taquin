@@ -2,5 +2,12 @@
     <div class="game-info">
       <app-game-info></app-game-info>
     </div>
-    <app-grid></app-grid>
+    <div class="game-grid">
+      <app-grid></app-grid>
+    </div>
+    <div class="end-game">
+      @if (endGame) {
+        <app-end-game></app-end-game>
+      }
+    </div>
 </div>

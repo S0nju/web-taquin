@@ -1,0 +1,12 @@
+/* components/end-game/end-game.component.css */
+.end-game-container {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #f0f0f0; /* Fond gris clair */
+    padding: 20px;
+    width: fit-content;
+    height: fit-content;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
