@@ -5,9 +5,7 @@ import { Injectable } from '@angular/core';
 })
 
 export class MenuService {
-  private _playerName: string = '';
-
-  constructor() { }
+  private _playerName: string;
 
   public set playerName(name: string) {
     this._playerName = name;

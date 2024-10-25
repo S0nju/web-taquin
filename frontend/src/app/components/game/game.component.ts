@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { GridComponent } from '../grid/grid.component';
 import { GameInfoComponent } from '../game-info/game-info.component';
 import { EndGameComponent } from '../end-game/end-game.component';
@@ -11,13 +11,13 @@ import { GameService } from '../../services/game.service';
   templateUrl: './game.component.html',
   styleUrl: './game.component.css'
 })
-export class GameComponent {
+export class GameComponent implements OnInit {
   endGame: boolean = false;
 
   constructor(private gameService: GameService) {}
 
   ngOnInit() : void {
-    this.endGame = this.gameService.gameFinished();
+    this.endGame = this.gameService.endGame;
   }
 
 }

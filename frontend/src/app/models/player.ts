@@ -1,16 +1,16 @@
 export class Player {
-    name: string;
-    score: number;
+    public readonly name: string;
+    public score: number;
 
     constructor(name: string, score: number) {
         this.name = name;
         this.score = score;
         if (this.name === '') {
-            this.randomName();
+            this.name = this.randomName();
         }
     }
 
-    public randomName(): void {
+    public randomName(): string {
         const letters = 'abcdefghijklmnopqrstuvwxyz';
         const digits = '0123456789';
     
@@ -23,8 +23,9 @@ export class Player {
         for (let i = 0; i < 2; i++) {
           randomDigits += digits.charAt(Math.floor(Math.random() * digits.length));
         }
-    
-        this.name = randomLetters + randomDigits;
+        
+        let randomName = randomLetters + randomDigits;
+        return randomName;
       }
 }
 

@@ -21,8 +21,9 @@ export class Game {
     public readonly gridType: GridType;
     public player: Player;
 
-    constructor (gridType: GridType) {
+    constructor (player: Player, gridType: GridType) {
         this.gridType = gridType;
+        this.player = player;
         
         for (let i = 0; i < 16; i++) {
             this.tileSubjects[i].next(gridType.initialPlacement[i]);
