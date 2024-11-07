@@ -11,6 +11,7 @@ import { Player } from '../../models/player';
 })
 export class GameInfoComponent implements OnInit {
   public player: Player;
+  public leaderboard : boolean = false;
 
   constructor(private gameService: GameService) { }
 
@@ -18,4 +19,7 @@ export class GameInfoComponent implements OnInit {
     this.player = this.gameService.game.player;
   }
 
+  public showLeaderboard() : void {
+    this.leaderboard = !this.leaderboard;
+  }
 }
