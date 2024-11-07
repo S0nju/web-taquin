@@ -1,11 +1,18 @@
 import { Injectable } from '@angular/core';
-import { GridTypeFactory } from '../models/gridtype';
+import { GridType } from '../models/gridtype';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GridService {
-  public getGridTypes() {
-    return GridTypeFactory.GRID_TYPES; // TODO chercher via l'API
+  public gridTypes: GridType[] | null = null
+
+  constructor(httpClient: HttpClient) {
+    httpClient.get<GridType[]>("/api/grids").subscribe(types => {
+      console.log("Types de grilles disponibles :")
+      console.log(types);
+      return this.gridTypes = types;
+    });
   }
 }
