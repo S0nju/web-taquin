@@ -1,5 +1,6 @@
 import { BehaviorSubject } from "rxjs";
 import { GridType } from "./gridtype";
+import { Pattern } from "./pattern";
 
 export class Game {
     /**
@@ -12,6 +13,10 @@ export class Game {
     private readonly tileSubjects = Array.from({length: 16}, () => new BehaviorSubject<number>(-1));
     public readonly tiles$ = this.tileSubjects.map(x => x.asObservable());
 
+    private readonly patternSubject = new BehaviorSubject(new Pattern(-1, -1));
+    public readonly pattern$ = this.patternSubject.asObservable();
+    private patternIndex = -1;
+
     public readonly gridType: GridType;
 
     constructor (gridType: GridType) {
@@ -20,11 +25,44 @@ export class Game {
         for (let i = 0; i < 16; i++) {
             this.tileSubjects[i].next(gridType.initialPlacement[i]);
         }
+
+        this.setPattern(0);
+    }
+
+    private detectPattern() {
+        // c'est galère de vérifier juste les cases qui ont bougé donc pour faire un code
+        // plus simple on va juste chercher dans toute la grille si le pattern est présent
+        for (var y = 0; y < 4; y++) {
+            for (var x = 0; x < 3; x++) {
+                let leftTileId = y * 4 + x;
+                let rightTileId = leftTileId + 1;
+
+                if (this.tileSubjects[leftTileId].getValue() == this.patternSubject.getValue().left
+                    && this.tileSubjects[rightTileId].getValue() == this.patternSubject.getValue().right) {
+                    this.patternComplete();
+                    return;
+                }
+            }
+        }
+    }
+
+    private patternComplete() {
+        console.log("Pattern complété.");
+        if (this.patternIndex + 1 == this.gridType.patterns.length) {
+            console.log("Fin de la partie !");
+
+            // TODO : fin de la partie
+        } else {
+            this.setPattern(this.patternIndex + 1);
+        }
+    }
+
+    private setPattern(index: number) {
+        this.patternIndex = index;
+        this.patternSubject.next(this.gridType.patterns[index]);
     }
 
     moveTile(tileId: number) {
-        console.log("Moving ", tileId);
-
         if (this.tileSubjects[tileId].value == -1) {
             console.log("Trying to move the empty tile.");
             return;
@@ -43,6 +81,8 @@ export class Game {
             console.log("Cannot move the tile.");
         } else {
             // TODO: manage score
+            
+            this.detectPattern();
         }
 
     }
