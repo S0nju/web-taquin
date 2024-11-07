@@ -13,7 +13,7 @@ export class TileComponent implements OnInit{
   @Input() y: number;
   @Input() id: number;
 
-  image: string = "";
+  image: string | null = null;
   
   gameService = inject(GameService);
 
@@ -21,8 +21,18 @@ export class TileComponent implements OnInit{
 
   ngOnInit(): void {
     this.gameService.game.tiles$[this.id].subscribe(imageNumber => {
-      this.image = this.gameService.game.gridType.getImageURL(imageNumber);
-      this.changeDetector.markForCheck();
+      if (imageNumber == -1) {
+        // case vide
+        this.image = null;
+      } else {
+        this.image = this.gameService.game.gridType.getImageURL(imageNumber);
+      }
+      // il semble que ce ne soit plus besoin ? étrange
+      // this.changeDetector.markForCheck();
     });
+  }
+
+  onClick() {
+    this.gameService.game.moveTile(this.id);
   }
 }

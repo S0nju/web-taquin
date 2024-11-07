@@ -69,6 +69,8 @@ classDiagram
         class GridType {
             +string name
             +string[] images
+            +int[] initialPlacement
+            +Pattern[] patterns
         }
 
         class Player {
@@ -82,8 +84,7 @@ classDiagram
 
         class Game {
             +int[] tiles
-            +int patternLeft
-            +int patternRight
+            +Pattern pattern
             +Player player
             +moveTile(int, int)
         }
@@ -92,8 +93,15 @@ classDiagram
             GridType[] GRID_TYPES$
             getByName(string) GridType$
         }
+
+        class Pattern {
+            +int left
+            +int right
+        }
     }
     Game o-- Player
+    Game o-- Pattern
+    GridType *-- Pattern
     GridService "1" o-- "0..1" GridType
     GameService "1" o-- Player
     GameService "1" *-- Game
@@ -145,14 +153,22 @@ classDiagram
             int score
             String grid
         }
+
         class GridDTO{
             String name
             String[] imageURLs
             int[] initialPlacement
+            PatternDTO[] patterns
+        }
+
+        class PatternDTO{
+            int left
+            int right
         }
     }
 
-    LeaderboardDTO "0..5" o-- ScoreDTO
+    LeaderboardDTO o-- "0..5" ScoreDTO
+    GridDTO *-- "1..*" PatternDTO
 
     GridRepository *-- GridDTO
     ScoreRepository *-- ScoreDTO
