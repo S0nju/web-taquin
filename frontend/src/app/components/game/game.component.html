@@ -6,7 +6,7 @@
       <app-grid></app-grid>
     </div>
     <div class="end-game">
-      @if (endGame) {
+      @if (gameService.game.endGame) {
         <app-end-game></app-end-game>
       }
     </div>

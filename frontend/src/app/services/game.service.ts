@@ -8,13 +8,11 @@ import { Player } from '../models/player';
 })
 export class GameService {
   public game: Game;
-  public endGame: boolean;
 
   constructor() {}
 
   public newGame(playerName: string, grid: GridType): void {
     const player = new Player(playerName, 0);
     this.game = new Game(player, grid);
-    this.endGame = this.game.endGame;
   }
 }
