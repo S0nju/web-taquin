@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { MenudataService } from '../../services/menudata.service';
+import { MenuService } from '../../services/menu.service';
+import { Component, OnInit } from '@angular/core';
+import { GameService } from '../../services/game.service';
+import { GridService } from '../../services/grid.service';
 
 @Component({
   selector: 'app-menu',
@@ -13,16 +15,26 @@ import { MenudataService } from '../../services/menudata.service';
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.css'
 })
-export class MenuComponent {
-  playerName: string = '';
-  gridNames: string[] = ['Grid1', 'Grid2'];
+export class MenuComponent implements OnInit {
+  public readonly playerName: string = '';
+  public gridNames: string[];
 
-  constructor(private router: Router, private menudataService: MenudataService) {}
+  constructor(
+    private router: Router, 
+    private menuService: MenuService, 
+    private gameService: GameService,
+    private gridService: GridService) {}
 
-  displayGrid(gridName: string): void { // en attendant d'avoir la vraie méthode
-    console.log('Selected grid: ', gridName);
-    console.log('Player name: ', this.playerName);
-    this.menudataService.playerName = this.playerName;
-    this.router.navigate(['/game']);
+  ngOnInit(): void {
+    this.gridNames = this.gridService.getGridTypes().map(grid => grid.name);
+  }
+
+  displayGrid(gridName: string): void {
+    const selectedGrid = this.gridService.getGridTypes().find(grid => grid.name === gridName);
+    if (selectedGrid) {
+      this.menuService.playerName = this.playerName;
+      this.gameService.newGame(this.playerName, selectedGrid);
+      this.router.navigate(['/game']);
+    }
   }
 }

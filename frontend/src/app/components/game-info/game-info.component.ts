@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { GameService } from '../../services/game.service';
+import { Player } from '../../models/player';
 
 @Component({
   selector: 'app-game-info',
@@ -7,6 +9,13 @@ import { Component } from '@angular/core';
   templateUrl: './game-info.component.html',
   styleUrl: './game-info.component.css'
 })
-export class GameInfoComponent {
+export class GameInfoComponent implements OnInit {
+  public player: Player;
+
+  constructor(private gameService: GameService) { }
+
+  ngOnInit(): void {
+    this.player = this.gameService.game.player;
+  }
 
 }

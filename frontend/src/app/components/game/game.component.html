@@ -1,7 +1,13 @@
 <div class="game-container">
-    <div class="player-name">
-      <h2>Joueur: {{ playerName }}</h2>
-      <h2>Coups: {{ coups }}</h2>
+    <div class="game-info">
+      <app-game-info></app-game-info>
     </div>
-    <app-grid></app-grid>
+    <div class="game-grid">
+      <app-grid></app-grid>
+    </div>
+    <div class="end-game">
+      @if (gameService.game.endGame) {
+        <app-end-game></app-end-game>
+      }
+    </div>
 </div>

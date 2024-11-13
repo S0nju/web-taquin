@@ -1,6 +1,7 @@
 import { BehaviorSubject } from "rxjs";
 import { GridType } from "./gridtype";
 import { Pattern } from "./pattern";
+import { Player } from "./player";
 
 export class Game {
     /**
@@ -18,9 +19,13 @@ export class Game {
     private patternIndex = -1;
 
     public readonly gridType: GridType;
+    public player: Player;
 
-    constructor (gridType: GridType) {
+    public endGame: boolean = false;
+
+    constructor (player: Player, gridType: GridType) {
         this.gridType = gridType;
+        this.player = player;
         
         for (let i = 0; i < 16; i++) {
             this.tileSubjects[i].next(gridType.initialPlacement[i]);
@@ -50,8 +55,7 @@ export class Game {
         console.log("Pattern complété.");
         if (this.patternIndex + 1 == this.gridType.patterns.length) {
             console.log("Fin de la partie !");
-
-            // TODO : fin de la partie
+            this.endGame = true;
         } else {
             this.setPattern(this.patternIndex + 1);
         }
@@ -80,8 +84,7 @@ export class Game {
         if (xResult == 0) {
             console.log("Cannot move the tile.");
         } else {
-            // TODO: manage score
-            
+            this.player.score += xResult;
             this.detectPattern();
         }
 

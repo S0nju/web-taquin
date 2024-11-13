@@ -1,13 +1,18 @@
 import { Injectable } from '@angular/core';
 import { Game } from '../models/game';
-import { GridTypeFactory } from '../models/gridtype';
+import { GridType } from '../models/gridtype';
+import { Player } from '../models/player';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GameService {
   public game: Game;
-  constructor() {
-    this.game = new Game(GridTypeFactory.GRID_TYPES[0]);
+
+  constructor() {}
+
+  public newGame(playerName: string, grid: GridType): void {
+    const player = new Player(playerName, 0);
+    this.game = new Game(player, grid);
   }
 }
