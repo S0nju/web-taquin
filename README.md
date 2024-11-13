@@ -116,42 +116,17 @@ classDiagram
 ```mermaid
 classDiagram
 
-    namespace Controllers {
+    namespace grid {
         class GridsController {
             getGrids() GridDTO[]
         }
-        class ScoreController {
-            postScore(ScoreDTO)
-            getHighScores(String) LeaderboardDTO
-        }
-    }
 
-    namespace Repositories {
-        class ScoreRepository {
-        }
-        class GridRepository {
-        }
-    }
-
-    namespace Services {
-        class ScoreService {
-            postScore(ScoreDTO)
-            getHighScores(String) LeaderboardDTO
-        }
         class GridService {
             getGrids() GridDTO[]
         }
-    }
 
-    namespace DTOs {
-        class LeaderboardDTO{
-            ScoreDTO[] scores
-        }
-
-        class ScoreDTO{
-            String playerName
-            int score
-            String grid
+        class GridRepository {
+            findAll() GridEntity[]
         }
 
         class GridDTO{
@@ -161,26 +136,59 @@ classDiagram
             PatternDTO[] patterns
         }
 
+        class GridEntity{
+            String name
+            String[] imageURLs
+            int[] initialPlacement
+            String[] patterns
+        }
+
         class PatternDTO{
             int left
             int right
+            int amount
         }
     }
 
-    LeaderboardDTO o-- "0..5" ScoreDTO
+    GridsController o-- GridService
+    GridService o-- GridRepository
+    GridService -- GridDTO
+    GridRepository *-- GridEntity
     GridDTO *-- "1..*" PatternDTO
 
-    GridRepository *-- GridDTO
-    ScoreRepository *-- ScoreDTO
+    namespace leaderboard {
+        class ScoreController {
+            postScore(ScoreDTO)
+            getHighScores(String) LeaderboardDTO
+        }
 
-    GridsController o-- GridService
+        class ScoreService {
+            postScore(ScoreDTO)
+            getHighScores(String) LeaderboardDTO
+        }
+
+        class ScoreRepository {
+            findAll() ScoreDTO[]
+        }
+
+        class LeaderboardDTO{
+            ScoreDTO[] scores
+        }
+
+        class ScoreDTO{
+            String playerName
+            int score
+            String grid
+        }
+    }
+
     ScoreController o-- ScoreService
-
     ScoreService o-- ScoreRepository
-    GridService o-- GridRepository
+    ScoreRepository *-- ScoreDTO
+    LeaderboardDTO o-- "0..5" ScoreDTO
 
     note "Les modèles et les DTO
-    contiennent exactement
+    du leaderboard contiennent
     les mêmes données, nous
     avons donc fait le choix de
     ne pas les séparer."
