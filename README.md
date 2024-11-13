@@ -38,8 +38,7 @@ classDiagram
 
     namespace Services {
         class GridService {
-            -GridType gridType
-            +Observable~string~[] tileImageURLs
+            +gridTypes: GridType[]
         }
 
         class GameService {
@@ -56,10 +55,9 @@ classDiagram
     }
 
     MenuComponent "1" o-- MenuService
-    MenuService --o GameService
-    GridComponent "1" o-- GridService
-    TileComponent "1" o-- GridService
-    GameService "1" o-- GridService
+    MenuService o-- GameService
+    MenuService o-- GridService
+    TileComponent "1" o-- GameService
     PatternComponent "1" o-- GameService
     EndGameComponent "1" o-- GameService
     GameInfoComponent "1" o-- GameService
@@ -83,33 +81,35 @@ classDiagram
         }
 
         class Game {
-            +int[] tiles
+            +GridType gridType
+            +Tile[] tiles
             +Pattern pattern
             +Player player
             +moveTile(int, int)
         }
 
-        class GridTypeFactory {
-            GridType[] GRID_TYPES$
-            getByName(string) GridType$
+        class Tile {
+            +int value
+            +string image
+            +boolean inPattern
         }
 
         class Pattern {
             +int left
             +int right
+            +int amount
         }
     }
+    Game o-- GridType
     Game o-- Player
     Game o-- Pattern
+    Game *-- "16" Tile
     GridType *-- Pattern
-    GridService "1" o-- "0..1" GridType
+    GridService "1" *-- "*" GridType
     GameService "1" o-- Player
     GameService "1" *-- Game
     LeaderboardService "1" *-- Leaderboard
     Leaderboard "0..5" o-- Player
-
-    GridService ..> GridTypeFactory
-    GridTypeFactory "*" o-- GridType
 ```
 
 ## Diagramme de classe du back
