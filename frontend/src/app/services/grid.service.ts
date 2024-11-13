@@ -1,18 +1,19 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { GridType } from '../models/gridtype';
 import { HttpClient } from '@angular/common/http';
+import { lastValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GridService {
-  public gridTypes: GridType[] | null = null
+  public gridTypes: Promise<GridType[]> | null;
 
-  constructor(httpClient: HttpClient) {
-    httpClient.get<GridType[]>("/api/grids").subscribe(types => {
-      console.log("Types de grilles disponibles :")
-      console.log(types);
-      return this.gridTypes = types;
-    });
+  private httpClient = inject(HttpClient);
+
+  public getGridTypes() {
+    if (this.gridTypes == null)
+      this.gridTypes = lastValueFrom(this.httpClient.get<GridType[]>("/api/grids"));
+    return this.gridTypes;
   }
 }

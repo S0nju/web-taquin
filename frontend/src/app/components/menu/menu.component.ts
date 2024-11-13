@@ -4,9 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { MenuService } from '../../services/menu.service';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { GameService } from '../../services/game.service';
 import { GridService } from '../../services/grid.service';
+import { GridType } from '../../models/gridtype';
 
 @Component({
   selector: 'app-menu',
@@ -15,22 +16,24 @@ import { GridService } from '../../services/grid.service';
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.css'
 })
-export class MenuComponent implements OnInit {
+export class MenuComponent {
   public readonly playerName: string = '';
-  public gridNames: string[];
+
+  @Input() grids: GridType[];
 
   constructor(
     private router: Router, 
     private menuService: MenuService, 
     private gameService: GameService,
-    private gridService: GridService) {}
+    gridService: GridService, cdRef: ChangeDetectorRef) {
+      gridService.getGridTypes().then(types => {
+        console.log(types);
+        this.grids = types;
+        cdRef.markForCheck();
+      });
+    }
 
-  ngOnInit(): void {
-    this.gridNames = this.gridService.getGridTypes().map(grid => grid.name);
-  }
-
-  displayGrid(gridName: string): void {
-    const selectedGrid = this.gridService.getGridTypes().find(grid => grid.name === gridName);
+  displayGrid(selectedGrid: GridType): void {
     if (selectedGrid) {
       this.menuService.playerName = this.playerName;
       this.gameService.newGame(this.playerName, selectedGrid);
