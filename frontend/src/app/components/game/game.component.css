@@ -8,13 +8,12 @@
     top: 20px;
     right: 20px;
     text-align: right;
+    z-index: 1;
 }
 
 .game-area {
     position: relative;
-    z-index: 1;
-    margin: auto;
-    width: fit-content;
+    z-index: 0;
 }
 
 .end-game {
