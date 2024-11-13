@@ -12,7 +12,7 @@ import { GameService } from '../../services/game.service';
   styleUrl: './game.component.css'
 })
 export class GameComponent implements OnInit {
-  endGame: boolean = false;
+  public endGame: boolean;
 
   constructor(private gameService: GameService) {}
 

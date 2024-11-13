@@ -15,10 +15,6 @@ export class GameService {
   public newGame(playerName: string, grid: GridType): void {
     const player = new Player(playerName, 0);
     this.game = new Game(player, grid);
+    this.endGame = this.game.endGame;
   }
-
-  public gameFinished(): void {
-    // TODO: Logique de la méthode
-  }
-
 }

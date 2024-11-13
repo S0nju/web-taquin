@@ -21,6 +21,8 @@ export class Game {
     public readonly gridType: GridType;
     public player: Player;
 
+    public endGame: boolean = false;
+
     constructor (player: Player, gridType: GridType) {
         this.gridType = gridType;
         this.player = player;
@@ -53,8 +55,7 @@ export class Game {
         console.log("Pattern complété.");
         if (this.patternIndex + 1 == this.gridType.patterns.length) {
             console.log("Fin de la partie !");
-
-            // TODO : fin de la partie
+            this.endGame = true;
         } else {
             this.setPattern(this.patternIndex + 1);
         }
@@ -83,8 +84,7 @@ export class Game {
         if (xResult == 0) {
             console.log("Cannot move the tile.");
         } else {
-            // TODO: manage score
-            
+            this.player.score += xResult;
             this.detectPattern();
         }
 
