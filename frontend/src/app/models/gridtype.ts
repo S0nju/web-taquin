@@ -2,20 +2,15 @@ import { Pattern } from "./pattern";
 
 export class GridType {
     name: string
-    images: string[]
+    imageURLs: string[]
     initialPlacement: number[]
     patterns: Pattern[]
 
-    constructor(name: string, images: string[], initialPlacement: number[], patterns: Pattern[]) {
+    constructor(name: string, imageURLs: string[], initialPlacement: number[], patterns: Pattern[]) {
         this.name = name;
-        this.images = images;
+        this.imageURLs = imageURLs;
         this.initialPlacement = initialPlacement;
         this.patterns = patterns;
-    }
-
-    getImageURL(index: number) {
-        var img = this.images[index];
-        return `${this.name}/${img}`;
     }
 }
 

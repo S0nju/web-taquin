@@ -27,7 +27,6 @@ export class MenuComponent {
     private gameService: GameService,
     gridService: GridService, cdRef: ChangeDetectorRef) {
       gridService.getGridTypes().then(types => {
-        console.log(types);
         this.grids = types;
         cdRef.markForCheck();
       });
