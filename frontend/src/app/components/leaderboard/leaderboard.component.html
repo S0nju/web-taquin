@@ -1,1 +1,15 @@
-<p>leaderboard works!</p>
+<div class="leaderboard-info">
+    <h1>Top 5 scores</h1>
+    <table>
+        <tr>
+            <th scope="col">Rank</th>
+            <th scope="col">Name</th>
+            <th scope="col">Score</th>
+        </tr>
+        <tr *ngFor="let player of players; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ player.name }}</td>
+            <td>{{ player.score }}</td>
+        </tr>
+    </table>
+</div>

@@ -1,7 +1,14 @@
 <div class="game-info">
-    <button (click)="showLeaderboard()" class="leaderboard">
-        <img src="trophy.png" alt="leaderboard"/>
+    <button (click)="showLeaderboard()" class="leaderboard-button">
+        <img src="trophy.svg"/>
     </button>
     <h2>Joueur: {{player.name}}</h2>
     <h2>Score: {{player.score}}</h2>
+    @if (leaderboard) {
+        <div class="leaderboard">
+            <app-leaderboard></app-leaderboard>
+        </div>
+    }
 </div>
+
+
