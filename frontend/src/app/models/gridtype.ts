@@ -29,13 +29,13 @@ export class GridTypeFactory {
           "zelda",
           ["ganondorf.png", "link.jpeg", "navi.png", "skull kid.jpeg", "terry.webp", "zelda.png"],
           this.INITIAL_PLACEMENT,
-          [new Pattern(1, 2), new Pattern(4, 3)]
+          [new Pattern(1, 2, 2), new Pattern(4, 3, 3)]
         ),
         new GridType(
           "dev",
           ["angular.webp", "gitlab.webp", "java.webp", "npm.webp", "spring.webp", "ts.webp"],
           this.INITIAL_PLACEMENT,
-          [new Pattern(0, 2), new Pattern(5, 1)]
+          [new Pattern(0, 2, 2), new Pattern(5, 1, 3)]
         )
       ];
 

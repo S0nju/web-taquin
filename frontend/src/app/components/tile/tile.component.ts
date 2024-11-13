@@ -1,11 +1,15 @@
-import { ChangeDetectorRef, Component, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { GameService } from '../../services/game.service';
+import { Tile } from '../../models/tile';
 
 @Component({
   selector: 'app-tile',
   standalone: true,
   imports: [],
   templateUrl: './tile.component.html',
+  host: {
+    '[class.in-pattern]': '(this.tile.inPattern)'
+  },
   styleUrl: './tile.component.css'
 })
 export class TileComponent implements OnInit{
@@ -13,23 +17,12 @@ export class TileComponent implements OnInit{
   @Input() y: number;
   @Input() id: number;
 
-  image: string | null = null;
+  tile: Tile;
   
   gameService = inject(GameService);
 
-  changeDetector = inject(ChangeDetectorRef);
-
   ngOnInit(): void {
-    this.gameService.game.tiles$[this.id].subscribe(imageNumber => {
-      if (imageNumber == -1) {
-        // case vide
-        this.image = null;
-      } else {
-        this.image = this.gameService.game.gridType.getImageURL(imageNumber);
-      }
-      // il semble que ce ne soit plus besoin ? étrange
-      // this.changeDetector.markForCheck();
-    });
+    this.tile = this.gameService.game.tiles[this.id];
   }
 
   onClick() {
