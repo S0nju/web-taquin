@@ -80,7 +80,7 @@ export class Game {
 
     private setTileValue(tileId: number, value: number) {
         this.tiles[tileId].value = value;
-        this.tiles[tileId].image = value == -1 ? null : this.gridType.getImageURL(value);
+        this.tiles[tileId].image = value == -1 ? null : `${this.gridType.name}/${this.gridType.imageURLs[value]}`;
     }
 
     moveTile(tileId: number) {

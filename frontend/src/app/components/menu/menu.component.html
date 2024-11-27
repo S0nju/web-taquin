@@ -7,6 +7,10 @@
 
 <div>
   <h4>Click on one of the following grid name to play with :</h4>
-  <span class="grid-name"
-    *ngFor="let gridName of gridNames" (click)="displayGrid(gridName)">{{gridName}}</span>
+  @if (grids != null) {
+    <span class="grid-name"
+      *ngFor="let grid of grids" (click)="displayGrid(grid)">{{grid.name}}</span>
+  } @else {
+    Loading grids...
+  }
 </div>
