@@ -10,9 +10,11 @@
     text-align: right;
 }
 
-.game-grid {
+.game-area {
     position: relative;
     z-index: 1;
+    margin: auto;
+    width: fit-content;
 }
 
 .end-game {

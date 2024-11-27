@@ -1,0 +1,28 @@
+.pattern-container {
+    display: grid;
+    grid-template-columns: repeat(3, 85px);
+    grid-template-rows: repeat(1, 85px);
+    margin: 50px auto;
+    width: fit-content;
+}
+
+.pattern-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid black;
+}
+
+img {
+    object-fit: contain;
+    width: 95%;
+    height: 95%;
+}
+
+.pattern-amount {
+    font-size: 14pt;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
