@@ -13,5 +13,15 @@ import { PatternComponent } from '../pattern/pattern.component';
   styleUrl: './game.component.css'
 })
 export class GameComponent {
-  gameService = inject(GameService);
+  public gameService = inject(GameService);
+
+  public saveScore() {
+    try {
+      const player = this.gameService.game.player;
+      this.gameService.postScore(player);
+      console.log('Score sauvegardé');
+    } catch (error) {
+      console.error('Erreur lors de la sauvegarde du score', error);
+    }
+  }
 }

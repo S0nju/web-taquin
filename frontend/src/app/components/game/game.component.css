@@ -12,6 +12,7 @@
 }
 
 .game-area {
+    justify-self: center;
     position: relative;
     z-index: 0;
 }

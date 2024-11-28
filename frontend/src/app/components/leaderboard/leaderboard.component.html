@@ -6,9 +6,9 @@
             <th scope="col">Name</th>
             <th scope="col">Score</th>
         </tr>
-        <tr *ngFor="let player of players; let i = index">
+        <tr *ngFor="let player of leaderboard?.bestPlayers; let i = index">
             <td>{{ i + 1 }}</td>
-            <td>{{ player.name }}</td>
+            <td>{{ player.playerName }}</td>
             <td>{{ player.score }}</td>
         </tr>
     </table>

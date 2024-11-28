@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Player } from '../../models/player';
+import { Leaderboard } from '../../models/leaderboard';
+import { LeaderboardService } from '../../services/leaderboard.service';
+import { GameService } from '../../services/game.service';
 
 @Component({
   selector: 'app-leaderboard',
@@ -10,8 +12,23 @@ import { Player } from '../../models/player';
   styleUrl: './leaderboard.component.css'
 })
 
-export class LeaderboardComponent {
-  // Hard coded players for now
-  public players: Player[] = [new Player("lkjezfnjkfhifuiufehufnkbnkjshbkesjhbkjb", 1), new Player("Player2", 2), new Player("Player3", 3), new Player("Player4", 4), new Player("Player5", 5)];
+export class LeaderboardComponent implements OnInit {
+  private leaderboardService = inject(LeaderboardService);
+  private gameService = inject(GameService);
+
+  public leaderboard: Leaderboard | null = null;
+
+  ngOnInit(): void {
+    this.loadLeaderboard(this.gameService.game.gridType.name);
+  }
+
+  private loadLeaderboard(gridName: string): void {
+    this.leaderboardService.getLeaderboard(gridName).then((leaderboard) => {
+      this.leaderboard = leaderboard;
+    console.log('Leaderboard chargé');
+    }).catch(error => {
+      console.error('Erreur lors de la récupération du leaderboard', error);
+    });
+  }
 }
 

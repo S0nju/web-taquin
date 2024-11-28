@@ -5,7 +5,7 @@ import { Tile } from "./tile";
 import { Player } from "./player";
 
 export class Game {
-    /**
+    /*
      * Un tableau de tuiles. Contient 16 éléments, indicés de la manière suivante :
      * 0 = la case en haut à gauche, 4 = la case de la deuxième ligne à gauche, ...
      */
@@ -83,7 +83,7 @@ export class Game {
         this.tiles[tileId].image = value == -1 ? null : `${this.gridType.name}/${this.gridType.imageURLs[value]}`;
     }
 
-    moveTile(tileId: number) {
+    public moveTile(tileId: number) {
         if (this.getTileValue(tileId) == -1) {
             console.log("Trying to move the empty tile.");
             return;
