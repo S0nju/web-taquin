@@ -13,5 +13,6 @@ import { PatternComponent } from '../pattern/pattern.component';
   styleUrl: './game.component.css'
 })
 export class GameComponent {
-  gameService = inject(GameService);
+  public gameService = inject(GameService);
+  
 }

@@ -1,12 +1,14 @@
 export class Player {
-    public readonly name: string;
+    public readonly playerName: string;
     public score: number;
+    public readonly gridName: string;
 
-    constructor(name: string, score: number) {
-        this.name = name;
+    constructor(name: string, score: number, gridName: string) {
+        this.playerName = name;
         this.score = score;
-        if (this.name === '') {
-            this.name = this.randomName();
+        this.gridName = gridName;
+        if (this.playerName === '') {
+            this.playerName = this.randomName();
         }
     }
 

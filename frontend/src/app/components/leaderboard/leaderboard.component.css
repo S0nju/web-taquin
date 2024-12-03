@@ -1,0 +1,25 @@
+.leaderboard-info {
+    align-items: center;
+    align-content: center;
+    background-color: #f0f0f0;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.leaderboard-info h1 {
+    text-align: center;
+}
+
+.leaderboard-info table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leaderboard-info th, .leaderboard-info td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}

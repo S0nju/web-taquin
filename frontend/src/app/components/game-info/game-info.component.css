@@ -1,0 +1,20 @@
+.leaderboard-button {
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-block;
+    width: 55px; 
+    height: 55px; 
+    border-radius: 50%;
+}
+
+.leaderboard-button:hover {
+    background-color: #e5e5e5;
+}
+
+.leaderboard {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}

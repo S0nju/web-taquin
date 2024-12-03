@@ -7,12 +7,11 @@ import { Player } from '../models/player';
   providedIn: 'root'
 })
 export class GameService {
+
   public game: Game;
 
-  constructor() {}
-
   public newGame(playerName: string, grid: GridType): void {
-    const player = new Player(playerName, 0);
+    const player = new Player(playerName, 0, grid.name);
     this.game = new Game(player, grid);
   }
 }
