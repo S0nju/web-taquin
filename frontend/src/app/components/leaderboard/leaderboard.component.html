@@ -1,6 +1,6 @@
 <div class="leaderboard-info">
     <h1>Top 5 scores</h1>
-    <table border="1" style="width: 100%; text-align: left;">
+    <table>
         <thead>
             <tr>
                 <th scope="col">Rank</th>
@@ -9,8 +9,8 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let player of top5Players">
-                <!--<td>{{ i + 1 }}</td>-->
+            <tr *ngFor="let player of top5Players; let i = index">
+                <td>{{ i + 1 }}</td>
                 <td>{{ player?.playerName || ''}}</td>
                 <td>{{ player?.score || ''}}</td>
             </tr>

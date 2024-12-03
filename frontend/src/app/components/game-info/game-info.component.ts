@@ -21,6 +21,8 @@ export class GameInfoComponent implements OnInit {
   }
 
   public showLeaderboard() : void {
-    this.leaderboard = !this.leaderboard;
+    if (!this.gameService.game.endGame) {
+      this.leaderboard = !this.leaderboard;
+    }
   }
 }
