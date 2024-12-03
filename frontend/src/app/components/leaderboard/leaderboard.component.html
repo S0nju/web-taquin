@@ -1,15 +1,19 @@
 <div class="leaderboard-info">
     <h1>Top 5 scores</h1>
-    <table>
-        <tr>
-            <th scope="col">Rank</th>
-            <th scope="col">Name</th>
-            <th scope="col">Score</th>
-        </tr>
-        <tr *ngFor="let player of leaderboard?.bestPlayers; let i = index">
-            <td>{{ i + 1 }}</td>
-            <td>{{ player.playerName }}</td>
-            <td>{{ player.score }}</td>
-        </tr>
+    <table border="1" style="width: 100%; text-align: left;">
+        <thead>
+            <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Name</th>
+                <th scope="col">Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let player of top5Players">
+                <!--<td>{{ i + 1 }}</td>-->
+                <td>{{ player?.playerName || ''}}</td>
+                <td>{{ player?.score || ''}}</td>
+            </tr>
+        </tbody>
     </table>
 </div>

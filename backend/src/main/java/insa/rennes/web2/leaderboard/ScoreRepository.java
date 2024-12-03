@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ScoreRepository extends CrudRepository<ScoreDTO, Long> {
-    @Query("SELECT s FROM ScoreDTO s WHERE s.gridName = :gridName ORDER BY s.score DESC LIMIT 5")
+    @Query("SELECT s FROM ScoreDTO s WHERE s.gridName = :gridName ORDER BY s.score ASC")
     ScoreDTO[] findTop5Scores(@Param("gridName") String gridName);
 }
 
