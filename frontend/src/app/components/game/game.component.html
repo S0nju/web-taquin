@@ -1,12 +1,15 @@
 <div class="game-container">
-    <div class="game-info">
-      <app-game-info></app-game-info>
+    <div class="history">
+      <io-linear-history/>
     </div>
     <div class="game-area">
       <app-grid></app-grid>
       <div class="pattern">
         <app-pattern/>
       </div>
+    </div>
+    <div class="game-info">
+      <app-game-info></app-game-info>
     </div>
     <div class="end-game">
       @if (gameService.game.endGame) {

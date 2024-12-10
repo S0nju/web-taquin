@@ -1,14 +1,19 @@
 .game-container {
     position: relative;
     height: 100vh;
+    display: flex;
+    justify-content: space-between;
 }
 
 .game-info {
-    position: absolute;
-    top: 20px;
-    right: 20px;
+    margin: 20px 20px 0 0;
     text-align: right;
     z-index: 1;
+}
+
+.history {
+    justify-self: left;
+    width: 30vw;
 }
 
 .game-area {
