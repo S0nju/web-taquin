@@ -3,7 +3,6 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {interactoTreeUndoProviders} from 'interacto-angular';
 import {HttpClient, provideHttpClient} from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
@@ -11,7 +10,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideExperimentalZonelessChangeDetection(),
     importProvidersFrom(BrowserAnimationsModule, HttpClient),
-    interactoTreeUndoProviders(true),
     provideHttpClient(),
   ]
 };

@@ -83,28 +83,34 @@ export class Game {
         this.tiles[tileId].image = value == -1 ? null : `${this.gridType.name}/${this.gridType.imageURLs[value]}`;
     }
 
+    /**
+     * Moves the tile in the direction it can move, increments the score and detects pattern completion.
+     * @param tileId tile to move
+     * @returns true if the tile moved, false otherwise
+     */
     public moveTile(tileId: number) {
         if (this.getTileValue(tileId) == -1) {
             console.log("Trying to move the empty tile.");
-            return;
+            return false;
         }
 
         var x = tileId % 4;
         var y = Math.floor(tileId / 4);
         
         // on se balade sur la ligne pour voir si la case vide y est :
-        var xResult = this.moveTileInDimension(x, xCoord => y*4 + xCoord);
+        var result = this.moveTileInDimension(x, xCoord => y*4 + xCoord);
         
-        if (xResult == 0)
-            xResult = this.moveTileInDimension(y, yCoord => yCoord*4 + x);
+        if (result == 0)
+            result = this.moveTileInDimension(y, yCoord => yCoord*4 + x);
         
-        if (xResult == 0) {
+        if (result == 0) {
             console.log("Cannot move the tile.");
-        } else {
-            this.player.score += xResult;
-            this.detectPattern();
+            return false;
         }
 
+        this.player.score += result;
+        this.detectPattern();
+        return true;
     }
 
     private moveTileInDimension(tileCoordinate: number, tileIdSupplier: (coordinate: number) => number): number {
