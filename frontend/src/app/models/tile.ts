@@ -4,4 +4,8 @@ export class Tile {
     public image: string | null;
     public inPattern: boolean = false;
 
+    public constructor(partial?: Partial<Tile>){
+        Object.assign(this, partial);
+    }
+
 }

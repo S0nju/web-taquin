@@ -1,8 +1,9 @@
-import { BehaviorSubject } from "rxjs";
+import { BehaviorSubject, Subject } from "rxjs";
 import { GridType } from "./gridtype";
 import { Pattern } from "./pattern";
 import { Tile } from "./tile";
 import { Player } from "./player";
+import { GameSnapshot } from "./game-snapshot";
 
 export class Game {
     /*
@@ -14,6 +15,9 @@ export class Game {
     private readonly patternSubject = new BehaviorSubject(new Pattern(-1, -1, 1));
     public readonly pattern$ = this.patternSubject.asObservable();
     private patternIndex = -1;
+
+    private readonly stateSubject = new Subject<void>();
+    public readonly state$ = this.stateSubject.asObservable();
 
     public readonly gridType: GridType;
     public player: Player;
@@ -110,6 +114,8 @@ export class Game {
 
         this.player.score += result;
         this.detectPattern();
+        
+        this.stateSubject.next();
         return true;
     }
 
@@ -145,5 +151,21 @@ export class Game {
             }
         }
         return 0;
+    }
+
+    public takeSnapshot(): GameSnapshot {
+        return new GameSnapshot(
+            this.tiles.map(t => new Tile(t)),
+            this.patternIndex
+        );
+    }
+
+    public restoreSnapshot(snapshot: GameSnapshot) {
+        for (var i = 0; i < 16; i++) {
+            Object.assign(this.tiles[i], snapshot.tiles[i]);
+        }
+        this.setPattern(snapshot.patternIndex);
+        this.detectPattern();
+        this.stateSubject.next();
     }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { GameService } from '../../services/game.service';
 import { Player } from '../../models/player';
 import { LeaderboardComponent } from '../leaderboard/leaderboard.component';
@@ -14,10 +14,12 @@ export class GameInfoComponent implements OnInit {
   public player: Player;
   public leaderboard : boolean = false;
 
-  constructor(private gameService: GameService) { }
+  constructor(private gameService: GameService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.player = this.gameService.game.player;
+    // to fix weird Interacto bindings error:
+    this.gameService.game.state$.subscribe(() => this.cdr.detectChanges());
   }
 
   public showLeaderboard() : void {

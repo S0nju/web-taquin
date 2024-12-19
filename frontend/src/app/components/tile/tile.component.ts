@@ -3,15 +3,13 @@ import { GameService } from '../../services/game.service';
 import { Tile } from '../../models/tile';
 import { InteractoModule } from 'interacto-angular';
 import { PartialPointTypedBinder, UndoableCommand } from 'interacto';
+import { GameSnapshot } from '../../models/game-snapshot';
 
 @Component({
   selector: 'app-tile',
   standalone: true,
   imports: [InteractoModule],
   templateUrl: './tile.component.html',
-  host: {
-    '[class.in-pattern]': '(this.tile.inPattern)'
-  },
   styleUrl: './tile.component.css'
 })
 export class TileComponent implements OnInit{
@@ -20,45 +18,55 @@ export class TileComponent implements OnInit{
   @Input() id: number;
 
   tile: Tile;
-  
-  gameService = inject(GameService);
 
   cdr = inject(ChangeDetectorRef);
-
+  gameService = inject(GameService);
+  
   imageClick(binder: PartialPointTypedBinder) {
     binder
-      .toProduce(() => new TileMoveCommand(this))
-      .bind();
+    .toProduce(() => new TileMoveCommand(this))
+    .bind();
   }
-
+  
   ngOnInit(): void {
     this.tile = this.gameService.game.tiles[this.id];
+    this.gameService.game.state$.subscribe(() => {
+      this.cdr.detectChanges();
+    });
   }
 }
 
 class TileMoveCommand extends UndoableCommand {
-  
+
   private result = false;
-  private visualSnapshot;
+  private gameSnapshot: GameSnapshot;
+  private visualSnapshot: HTMLElement;
 
   constructor(private tile: TileComponent){
     super();
-    this.visualSnapshot = document.getElementsByClassName("grid-container").item(0)!.cloneNode(true) as HTMLElement;
+  }
+  protected override createMemento(): void {
+    this.gameSnapshot = this.tile.gameService.game.takeSnapshot();
   }
   override redo(): void {
-    throw new Error('Method not implemented.');
+    // no need to increment score here: tile moving already increases it
+    this.tile.gameService.game.moveTile(this.tile.id);
   }
   override undo(): void {
-    throw new Error('Method not implemented.');
+    this.tile.gameService.game.player.score++;
+    this.tile.gameService.game.restoreSnapshot(this.gameSnapshot);
   }
-  protected override execution(): Promise<void> | void {
+  protected override execution() {
     this.result = this.tile.gameService.game.moveTile(this.tile.id);
-    this.tile.cdr.detectChanges();
   }
   override hadEffect(): boolean {
     return this.result;
   }
   override getVisualSnapshot() {
+    if (this.visualSnapshot === undefined) {
+      this.visualSnapshot = document.getElementById("grid")!.cloneNode(true) as HTMLElement;
+      this.visualSnapshot.id = "grid-snapshot";
+    }
     return this.visualSnapshot;
   }
 
