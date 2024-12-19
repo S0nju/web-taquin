@@ -17,6 +17,7 @@
 }
 
 .game-area {
+    width: 30vw;
     justify-self: center;
     position: relative;
     z-index: 0;
