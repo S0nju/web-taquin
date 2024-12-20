@@ -19,7 +19,7 @@ export class EndGameComponent implements OnInit, AfterViewInit {
               private leaderboardService: LeaderboardService) {}
 
   ngOnInit(): void {
-    this.player = this.gameService.game.player;
+    this.player = new Player(this.gameService.game.playerName, this.gameService.game.score(), this.gameService.game.gridType.name);
   }
 
   ngAfterViewInit(): void {
@@ -32,8 +32,7 @@ export class EndGameComponent implements OnInit, AfterViewInit {
 
   public saveScore(): void {
     try {
-      const player = this.gameService.game.player;
-      this.leaderboardService.postScore(player);
+      this.leaderboardService.postScore(this.player);
       console.log('Score sauvegardé');
     } catch (error) {
       console.error('Erreur lors de la sauvegarde du score', error);

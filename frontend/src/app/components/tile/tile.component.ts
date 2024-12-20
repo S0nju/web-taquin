@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { GameService } from '../../services/game.service';
 import { Tile } from '../../models/tile';
 import { InteractoModule } from 'interacto-angular';
@@ -19,7 +19,6 @@ export class TileComponent implements OnInit{
 
   tile: Tile;
 
-  cdr = inject(ChangeDetectorRef);
   gameService = inject(GameService);
   
   imageClick(binder: PartialPointTypedBinder) {
@@ -30,9 +29,6 @@ export class TileComponent implements OnInit{
   
   ngOnInit(): void {
     this.tile = this.gameService.game.tiles[this.id];
-    this.gameService.game.state$.subscribe(() => {
-      this.cdr.detectChanges();
-    });
   }
 }
 
@@ -53,7 +49,6 @@ class TileMoveCommand extends UndoableCommand {
     this.tile.gameService.game.moveTile(this.tile.id);
   }
   override undo(): void {
-    this.tile.gameService.game.player.score++;
     this.tile.gameService.game.restoreSnapshot(this.gameSnapshot);
   }
   protected override execution() {

@@ -1,5 +1,5 @@
-<div [ioClick]="imageClick" [class.in-pattern]="(tile.inPattern)">
-    @if(tile.image != null) {
-        <img [src]="tile.image" />
+<div [ioClick]="imageClick" [class.in-pattern]="(tile.inPattern())">
+    @if(tile.image() != undefined) {
+        <img [src]="tile.image()" />
     }
 </div>

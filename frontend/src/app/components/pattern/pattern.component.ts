@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, computed, Signal } from '@angular/core';
 import { GameService } from '../../services/game.service';
 
 @Component({
@@ -8,24 +8,16 @@ import { GameService } from '../../services/game.service';
   templateUrl: './pattern.component.html',
   styleUrl: './pattern.component.css'
 })
-export class PatternComponent implements OnInit{
+export class PatternComponent{
   
-  left: string | null;
-  right: string | null;
+  left: Signal<string>;
+  right: Signal<string>;
+  amount: Signal<number>;
 
-  amount: number | null;
-
-  constructor(private gameService: GameService, private cdr: ChangeDetectorRef) {
-    gameService.game.pattern$.subscribe(pat => {
-      this.left = `${gameService.game.gridType.name}/${gameService.game.gridType.imageURLs[pat.left]}`;
-      this.right = `${gameService.game.gridType.name}/${gameService.game.gridType.imageURLs[pat.right]}`;
-      this.amount = pat.amount;
-    })
-  }
-
-  ngOnInit(): void {
-    // to fix weird Interacto bindings error:
-    this.gameService.game.state$.subscribe(() => this.cdr.detectChanges());
+  constructor(gameService: GameService) {
+    this.left = computed(() => `${gameService.game.gridType.name}/${gameService.game.gridType.imageURLs[gameService.game.pattern().left]}`);
+    this.right = computed(() => `${gameService.game.gridType.name}/${gameService.game.gridType.imageURLs[gameService.game.pattern().right]}`);
+    this.amount = computed(() => gameService.game.pattern().amount);
   }
 
 }
