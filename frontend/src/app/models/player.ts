@@ -1,18 +1,15 @@
 export class Player {
     public readonly playerName: string;
-    public score: number;
+    public readonly score: number;
     public readonly gridName: string;
 
     constructor(name: string, score: number, gridName: string) {
         this.playerName = name;
         this.score = score;
         this.gridName = gridName;
-        if (this.playerName === '') {
-            this.playerName = this.randomName();
-        }
     }
 
-    public randomName(): string {
+    public static randomName(): string {
         const letters = 'abcdefghijklmnopqrstuvwxyz';
         const digits = '0123456789';
     

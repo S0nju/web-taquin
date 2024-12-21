@@ -2,8 +2,8 @@
     <button (click)="showLeaderboard()" class="leaderboard-button">
         <img src="trophy.svg"/>
     </button>
-    <h2>Joueur: {{player.playerName}}</h2>
-    <h2>Score: {{player.score}}</h2>
+    <h2>Joueur: {{game.playerName}}</h2>
+    <h2>Score: {{game.score()}}</h2>
     @if (leaderboard) {
         <div class="leaderboard">
             <app-leaderboard></app-leaderboard>

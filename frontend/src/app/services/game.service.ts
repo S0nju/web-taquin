@@ -11,7 +11,9 @@ export class GameService {
   public game: Game;
 
   public newGame(playerName: string, grid: GridType): void {
-    const player = new Player(playerName, 0, grid.name);
-    this.game = new Game(player, grid);
+    if (playerName === '') {
+        playerName = Player.randomName();
+    }
+    this.game = new Game(playerName, grid);
   }
 }

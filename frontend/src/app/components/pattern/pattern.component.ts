@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, Signal } from '@angular/core';
 import { GameService } from '../../services/game.service';
 
 @Component({
@@ -8,19 +8,16 @@ import { GameService } from '../../services/game.service';
   templateUrl: './pattern.component.html',
   styleUrl: './pattern.component.css'
 })
-export class PatternComponent {
+export class PatternComponent{
   
-  left: string | null;
-  right: string | null;
-
-  amount: number | null;
+  left: Signal<string>;
+  right: Signal<string>;
+  amount: Signal<number>;
 
   constructor(gameService: GameService) {
-    gameService.game.pattern$.subscribe(pat => {
-      this.left = `${gameService.game.gridType.name}/${gameService.game.gridType.imageURLs[pat.left]}`;
-      this.right = `${gameService.game.gridType.name}/${gameService.game.gridType.imageURLs[pat.right]}`;
-      this.amount = pat.amount;
-    })
+    this.left = computed(() => `${gameService.game.gridType.name}/${gameService.game.gridType.imageURLs[gameService.game.pattern().left]}`);
+    this.right = computed(() => `${gameService.game.gridType.name}/${gameService.game.gridType.imageURLs[gameService.game.pattern().right]}`);
+    this.amount = computed(() => gameService.game.pattern().amount);
   }
 
 }

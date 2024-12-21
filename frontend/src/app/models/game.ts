@@ -1,8 +1,8 @@
-import { BehaviorSubject } from "rxjs";
 import { GridType } from "./gridtype";
 import { Pattern } from "./pattern";
 import { Tile } from "./tile";
-import { Player } from "./player";
+import { GameSnapshot } from "./game-snapshot";
+import { signal } from "@angular/core";
 
 export class Game {
     /*
@@ -11,19 +11,19 @@ export class Game {
      */
     public readonly tiles = Array.from({length: 16}, () => new Tile());
 
-    private readonly patternSubject = new BehaviorSubject(new Pattern(-1, -1, 1));
-    public readonly pattern$ = this.patternSubject.asObservable();
+    public readonly pattern = signal(new Pattern(-1, -1, 1));
     private patternIndex = -1;
 
     public readonly gridType: GridType;
-    public player: Player;
+    
+    public playerName: string;
+    public score = signal(0);
 
     public endGame: boolean = false;
 
-    constructor (player: Player, gridType: GridType) {
+    constructor (playerName: string, gridType: GridType) {
         this.gridType = gridType;
-
-        this.player = player;
+        this.playerName = playerName;
         
         for (let i = 0; i < 16; i++) {
             this.setTileValue(i, gridType.initialPlacement[i]);
@@ -33,7 +33,7 @@ export class Game {
     }
 
     private detectPattern() {
-        this.tiles.forEach(tile => tile.inPattern = false);
+        this.tiles.forEach(tile => tile.inPattern.set(false));
 
         // c'est galère de vérifier juste les cases qui ont bougé donc pour faire un code
         // plus simple on va juste chercher dans toute la grille si le pattern est présent
@@ -43,13 +43,13 @@ export class Game {
                 let leftTileId = y * 4 + x;
                 let rightTileId = leftTileId + 1;
 
-                if (this.getTileValue(leftTileId) == this.patternSubject.getValue().left
-                    && this.getTileValue(rightTileId) == this.patternSubject.getValue().right) {
+                if (this.getTileValue(leftTileId) == this.pattern().left
+                    && this.getTileValue(rightTileId) == this.pattern().right) {
                     
-                    this.tiles[leftTileId].inPattern = true;
-                    this.tiles[rightTileId].inPattern = true;
+                    this.tiles[leftTileId].inPattern.set(true);
+                    this.tiles[rightTileId].inPattern.set(true);
                     
-                    if (++patterns == this.patternSubject.value.amount) {
+                    if (++patterns == this.pattern().amount) {
                         this.patternComplete();
                         return;
                     }
@@ -71,40 +71,47 @@ export class Game {
 
     private setPattern(index: number) {
         this.patternIndex = index;
-        this.patternSubject.next(this.gridType.patterns[index]);
+        this.pattern.set(this.gridType.patterns[index]);
     }
 
-    private getTileValue(tileId: number) {
-        return this.tiles[tileId].value;
+    private getTileValue(tileId: number): number {
+        return this.tiles[tileId].value();
     }
 
     private setTileValue(tileId: number, value: number) {
-        this.tiles[tileId].value = value;
-        this.tiles[tileId].image = value == -1 ? null : `${this.gridType.name}/${this.gridType.imageURLs[value]}`;
+        this.tiles[tileId].value.set(value);
+        this.tiles[tileId].image.set(value == -1 ? undefined : `${this.gridType.name}/${this.gridType.imageURLs[value]}`);
     }
 
+    /**
+     * Moves the tile in the direction it can move, increments the score and detects pattern completion.
+     * @param tileId tile to move
+     * @returns true if the tile moved, false otherwise
+     */
     public moveTile(tileId: number) {
         if (this.getTileValue(tileId) == -1) {
             console.log("Trying to move the empty tile.");
-            return;
+            return false;
         }
 
         var x = tileId % 4;
         var y = Math.floor(tileId / 4);
         
         // on se balade sur la ligne pour voir si la case vide y est :
-        var xResult = this.moveTileInDimension(x, xCoord => y*4 + xCoord);
+        var result = this.moveTileInDimension(x, xCoord => y*4 + xCoord);
         
-        if (xResult == 0)
-            xResult = this.moveTileInDimension(y, yCoord => yCoord*4 + x);
+        if (result == 0)
+            result = this.moveTileInDimension(y, yCoord => yCoord*4 + x);
         
-        if (xResult == 0) {
+        if (result == 0) {
             console.log("Cannot move the tile.");
-        } else {
-            this.player.score += xResult;
-            this.detectPattern();
+            return false;
         }
 
+        this.score.set(this.score() + 1);
+        this.detectPattern();
+
+        return true;
     }
 
     private moveTileInDimension(tileCoordinate: number, tileIdSupplier: (coordinate: number) => number): number {
@@ -139,5 +146,23 @@ export class Game {
             }
         }
         return 0;
+    }
+
+    public takeSnapshot(): GameSnapshot {
+        return new GameSnapshot(
+            this.tiles.map(t => new Tile(t.value(), t.image(), t.inPattern())),
+            this.patternIndex
+        );
+    }
+
+    public restoreSnapshot(snapshot: GameSnapshot) {
+        for (var i = 0; i < 16; i++) {
+            this.tiles[i].image.set(snapshot.tiles[i].image());
+            this.tiles[i].inPattern.set(snapshot.tiles[i].inPattern());
+            this.tiles[i].value.set(snapshot.tiles[i].value());
+        }
+        this.setPattern(snapshot.patternIndex);
+        this.detectPattern();
+        this.score.set(this.score() + 1);
     }
 }

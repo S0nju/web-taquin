@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { GameService } from '../../services/game.service';
-import { Player } from '../../models/player';
 import { LeaderboardComponent } from '../leaderboard/leaderboard.component';
+import { Game } from '../../models/game';
 
 @Component({
   selector: 'app-game-info',
@@ -11,13 +11,13 @@ import { LeaderboardComponent } from '../leaderboard/leaderboard.component';
   styleUrl: './game-info.component.css'
 })
 export class GameInfoComponent implements OnInit {
-  public player: Player;
+  public game: Game;
   public leaderboard : boolean = false;
 
   constructor(private gameService: GameService) { }
 
   ngOnInit(): void {
-    this.player = this.gameService.game.player;
+    this.game = this.gameService.game;
   }
 
   public showLeaderboard() : void {
