@@ -108,7 +108,7 @@ export class Game {
             return false;
         }
 
-        this.score.set(this.score() + 1);
+        this.score.set(this.score() + result);
         this.detectPattern();
 
         return true;
