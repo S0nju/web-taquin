@@ -45,14 +45,14 @@ class TileMoveCommand extends UndoableCommand {
     this.gameSnapshot = this.tile.gameService.game.takeSnapshot();
   }
   override redo(): void {
-    // no need to increment score here: tile moving already increases it
-    this.tile.gameService.game.moveTile(this.tile.id);
+    this.tile.gameService.game.moveTile(this.tile.id, false);
+    this.tile.gameService.game.score.set(this.tile.gameService.game.score() + 1);
   }
   override undo(): void {
     this.tile.gameService.game.restoreSnapshot(this.gameSnapshot);
   }
   protected override execution() {
-    this.result = this.tile.gameService.game.moveTile(this.tile.id);
+    this.result = this.tile.gameService.game.moveTile(this.tile.id, true);
   }
   override hadEffect(): boolean {
     return this.result;

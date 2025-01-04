@@ -88,7 +88,7 @@ export class Game {
      * @param tileId tile to move
      * @returns true if the tile moved, false otherwise
      */
-    public moveTile(tileId: number) {
+    public moveTile(tileId: number, incrementScore: boolean) {
         if (this.getTileValue(tileId) == -1) {
             console.log("Trying to move the empty tile.");
             return false;
@@ -108,7 +108,8 @@ export class Game {
             return false;
         }
 
-        this.score.set(this.score() + result);
+        if (incrementScore)
+            this.score.set(this.score() + result);
         this.detectPattern();
 
         return true;
