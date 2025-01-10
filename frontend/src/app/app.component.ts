@@ -9,5 +9,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  protected title = 'Jeu de taquin';
+  public title = 'Jeu de taquin';
 }
