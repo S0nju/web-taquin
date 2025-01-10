@@ -23,5 +23,11 @@ public class ScoreDTO {
     private String playerName;
     private Integer score;
     private String gridName;
+
+    public ScoreDTO(String playerName, Integer score, String gridName) {
+        this.playerName = playerName;
+        this.score = score;
+        this.gridName = gridName;
+    }
 }
 
